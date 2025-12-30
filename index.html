@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Năm Mới Em Yêu</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffedf0;
+            background-image: radial-gradient(#ffcbd1 1px, transparent 1px);
+            background-size: 25px 25px;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        #open-btn {
+            padding: 15px 35px;
+            font-size: 22px;
+            background: #d41442;
+            color: white;
+            border: 3px solid #ffd700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(212, 20, 66, 0.3);
+            z-index: 100;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        #card {
+            display: none;
+            width: 85%;
+            max-width: 400px; /* Thu nhỏ lại để vừa màn hình dọc điện thoại */
+            background: rgba(255, 255, 255, 0.98);
+            border: 4px solid #d4af37;
+            border-radius: 20px;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            animation: cardFadeIn 1s ease forwards;
+            max-height: 85vh;
+            overflow-y: auto; /* Cho phép cuộn nếu nội dung quá dài trên máy nhỏ */
+        }
+
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        h2 { 
+            font-family: 'Dancing Script', cursive; 
+            color: #d41442; 
+            font-size: 26px; 
+            margin: 10px 0; 
+            text-align: center;
+        }
+
+        .main-content { 
+            display: flex; 
+            flex-direction: column; /* Xếp dọc ảnh và chữ */
+            gap: 15px; 
+            align-items: center; 
+        }
+
+        .avatar {
+            width: 160px; /* Chỉnh lại kích thước vừa phải cho điện thoại */
+            height: 160px;
+            border-radius: 15px;
+            border: 4px solid #ff4d6d;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .text-wish {
+            font-size: 15px;
+            line-height: 1.5;
+            color: black;
+            text-align: center; /* Căn giữa chữ cho đẹp trên điện thoại */
+        }
+
+        .signature {
+            margin-top: 20px;
+            text-align: right;
+            font-weight: 600;
+            color: #d4af37;
+            font-size: 14px;
+        }
+
+        .petal {
+            position: absolute;
+            background: #ffc0cb;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: petalFall linear infinite;
+        }
+
+        @keyframes petalFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" src="https://files.catbox.moe/7y8b37.mp3" loop></audio>
+
+    <button id="open-btn" onclick="openEnvelope()">🧧 Mở thiệp tặng Vợ</button>
+
+    <div id="card">
+        <div style="color: #d41442; font-size: 11px; font-weight: bold; text-align: center;">💐 GỬI NGƯỜI ANH YÊU</div>
+        <h2>Happy New Year! ❤️</h2>
+        
+        <div class="main-content">
+            <img src="https://i.ibb.co/jZVDzM1D/c2571c75-ab0d-4a60-ae3b-28151b8f853b.jpg" class="avatar" alt="My Love">
+            
+            <div class="text-wish">
+                <b>Trước khi kết thúc năm 2025 anh muốn nói với em rằng... Anh muốn cảm ơn em đã xuất hiện trong cuộc sống của anh.</b><br><br>
+                <b>Cảm ơn em vì đã giúp anh thay đổi rất nhiều, biết lắng nghe hơn, biết để ý cảm xúc của người khác hơn. Cảm ơn vì đã giúp cuộc sống này của anh tuyệt vời hơn.</b><br><br>
+                <b>Cảm ơn em đã đến cho anh biết thế nào là yêu. Sang năm 2026 anh mong rằng những thứ tốt đẹp sẽ đến với chúng ta "Anh Yêu Em..❤️"</b>
+            </div>
+        </div>
+
+        <div class="signature">
+            Yêu em nhiều.<br>
+            [Bé tròn của em ❤️❤️]
+        </div>
+    </div>
+
+    <script>
+        function openEnvelope() {
+            document.getElementById('open-btn').style.display = 'none';
+            document.getElementById('card').style.display = 'block';
+
+            var music = document.getElementById('bgMusic');
+            music.play().catch(e => console.log("Cần tương tác để phát nhạc"));
+
+            var duration = 10 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) { return clearInterval(interval); }
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            setInterval(createPetal, 400);
+        }
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = Math.random() * 10 + 10 + 'px';
+            petal.style.height = petal.style.width;
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(petal);
+            setTimeout(() => { petal.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
